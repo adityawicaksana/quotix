@@ -1,0 +1,101 @@
+/**
+ * generator.css
+ * Custom styles for the Quotation Generator page that cannot be expressed
+ * purely with Tailwind utility classes (e.g., print rules, transparent-border
+ * table inputs, auto-resize textareas, and the live preview mini-document).
+ *
+ * Import this file in generator.tsx.
+ */
+
+/* ── TABLE ROW INPUTS ────────────────────────────────────────────────────────
+   Inputs inside the line-items table use transparent borders by default and
+   only show a styled border on hover/focus — this can't be cleanly done with
+   Tailwind alone without duplicating selectors.                               */
+.gen-row-input {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 6px 8px;
+  font-size: 13px;
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+  outline: none;
+  resize: none;
+}
+
+.gen-row-input:hover {
+  border-color: var(--color-border);
+  background: var(--color-background);
+}
+
+.gen-row-input:focus {
+  border-color: var(--color-primary);
+  background: var(--color-background);
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-primary) 12%, transparent);
+}
+
+/* ── PREVIEW CARD ─────────────────────────────────────────────────────────────
+   The live preview renders a scaled-down quotation document. Font sizes are
+   intentionally small to fit the side-panel width.                            */
+.preview-card {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.preview-card .pv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5px;
+  margin-bottom: 12px;
+}
+
+.preview-card .pv-table thead th {
+  background: #0f172a;
+  color: white;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 8.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.preview-card .pv-table thead th:last-child,
+.preview-card .pv-table thead th:nth-child(3),
+.preview-card .pv-table thead th:nth-child(4),
+.preview-card .pv-table thead th:nth-child(5) {
+  text-align: right;
+}
+
+.preview-card .pv-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.preview-card .pv-table tbody td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  vertical-align: top;
+}
+
+.preview-card .pv-table tbody td:nth-child(3),
+.preview-card .pv-table tbody td:nth-child(4),
+.preview-card .pv-table tbody td:nth-child(5) {
+  text-align: right;
+}
+
+.preview-card .pv-table tbody td:nth-child(5) {
+  font-weight: 500;
+}
+
+/* ── PRINT STYLES (for the generator app shell itself) ───────────────────────
+   Hide the app UI when the user prints directly from the generator page.      */
+@media print {
+  .gen-no-print {
+    display: none !important;
+  }
+}
